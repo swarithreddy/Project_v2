@@ -1,0 +1,40 @@
+{
+  "source": "PhiUSIIL (UCI, CC BY 4.0)",
+  "original_rows": 235795,
+  "deduplicated_rows": 235370,
+  "removed_duplicates": 425,
+  "label_convention": "1=phishing, 0=legitimate",
+  "https_rate_by_canonical_label": {
+    "0": 1.0,
+    "1": 0.4863
+  },
+  "domain_overlap_train_val": 0,
+  "domain_overlap_train_test": 0,
+  "domain_overlap_val_test": 0,
+  "splits": {
+    "train": {
+      "rows": 165156,
+      "pct": 70.17,
+      "unique_etld1": 120770,
+      "phish_rate": 0.4285,
+      "homepage_phish_count": 54212,
+      "homepage_legit_count": 94392
+    },
+    "val": {
+      "rows": 35107,
+      "pct": 14.92,
+      "unique_etld1": 27377,
+      "phish_rate": 0.4238,
+      "homepage_phish_count": 9708,
+      "homepage_legit_count": 20229
+    },
+    "test": {
+      "rows": 35107,
+      "pct": 14.92,
+      "unique_etld1": 27362,
+      "phish_rate": 0.4238,
+      "homepage_phish_count": 8288,
+      "homepage_legit_count": 20229
+    }
+  }
+}

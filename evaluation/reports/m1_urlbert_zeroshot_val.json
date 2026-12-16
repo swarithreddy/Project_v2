@@ -1,0 +1,205 @@
+{
+  "model_id": "CrabInHoney/urlbert-tiny-v4-phishing-classifier",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "phish_index": 1,
+  "urlbert_inference_ms_per_1k": 169.25,
+  "top_xgboost_feature_importances": [
+    [
+      "path_length",
+      0.3815
+    ],
+    [
+      "is_https",
+      0.2692
+    ],
+    [
+      "slash_count",
+      0.2529
+    ],
+    [
+      "has_www",
+      0.0546
+    ],
+    [
+      "subdomain_count",
+      0.0204
+    ],
+    [
+      "is_high_risk_tld",
+      0.0071
+    ],
+    [
+      "subdomain_length",
+      0.0042
+    ],
+    [
+      "dot_count",
+      0.0021
+    ]
+  ],
+  "results": {
+    "urlbert_zeroshot": {
+      "All Val": {
+        "n": 35107,
+        "accuracy": 0.6254,
+        "precision": 0.5414,
+        "recall": 0.759,
+        "f1": 0.632,
+        "roc_auc": 0.7593,
+        "pr_auc": 0.7711,
+        "fpr": 0.4729,
+        "brier": 0.30092,
+        "confusion_matrix": {
+          "tn": 10663,
+          "fp": 9566,
+          "fn": 3586,
+          "tp": 11292
+        }
+      },
+      "Homepage": {
+        "n": 29937,
+        "accuracy": 0.5774,
+        "precision": 0.4091,
+        "recall": 0.6821,
+        "f1": 0.5114,
+        "roc_auc": 0.6967,
+        "pr_auc": 0.6367,
+        "fpr": 0.4729,
+        "brier": 0.33863,
+        "confusion_matrix": {
+          "tn": 10663,
+          "fp": 9566,
+          "fn": 3086,
+          "tp": 6622
+        }
+      },
+      "HTTPS+HP": {
+        "n": 22649,
+        "accuracy": 0.5725,
+        "precision": 0.194,
+        "recall": 0.9517,
+        "f1": 0.3223,
+        "roc_auc": 0.9148,
+        "pr_auc": 0.6873,
+        "fpr": 0.4729,
+        "brier": 0.34326,
+        "confusion_matrix": {
+          "tn": 10663,
+          "fp": 9566,
+          "fn": 117,
+          "tp": 2303
+        }
+      }
+    },
+    "xgboost_baseline": {
+      "All Val": {
+        "n": 35107,
+        "accuracy": 0.9978,
+        "precision": 0.9999,
+        "recall": 0.9949,
+        "f1": 0.9974,
+        "roc_auc": 0.9983,
+        "pr_auc": 0.9987,
+        "fpr": 0.0001,
+        "brier": 0.00205,
+        "confusion_matrix": {
+          "tn": 20227,
+          "fp": 2,
+          "fn": 76,
+          "tp": 14802
+        }
+      },
+      "Homepage": {
+        "n": 29937,
+        "accuracy": 0.9974,
+        "precision": 0.9998,
+        "recall": 0.9922,
+        "f1": 0.996,
+        "roc_auc": 0.9974,
+        "pr_auc": 0.9976,
+        "fpr": 0.0001,
+        "brier": 0.0024,
+        "confusion_matrix": {
+          "tn": 20227,
+          "fp": 2,
+          "fn": 76,
+          "tp": 9632
+        }
+      },
+      "HTTPS+HP": {
+        "n": 22649,
+        "accuracy": 0.9966,
+        "precision": 0.9991,
+        "recall": 0.9686,
+        "f1": 0.9836,
+        "roc_auc": 0.9895,
+        "pr_auc": 0.9839,
+        "fpr": 0.0001,
+        "brier": 0.00317,
+        "confusion_matrix": {
+          "tn": 20227,
+          "fp": 2,
+          "fn": 76,
+          "tp": 2344
+        }
+      }
+    },
+    "lightgbm_baseline": {
+      "All Val": {
+        "n": 35107,
+        "accuracy": 0.9977,
+        "precision": 0.9996,
+        "recall": 0.9951,
+        "f1": 0.9973,
+        "roc_auc": 0.998,
+        "pr_auc": 0.9985,
+        "fpr": 0.0003,
+        "brier": 0.00217,
+        "confusion_matrix": {
+          "tn": 20223,
+          "fp": 6,
+          "fn": 73,
+          "tp": 14805
+        }
+      },
+      "Homepage": {
+        "n": 29937,
+        "accuracy": 0.9974,
+        "precision": 0.9994,
+        "recall": 0.9925,
+        "f1": 0.9959,
+        "roc_auc": 0.997,
+        "pr_auc": 0.9971,
+        "fpr": 0.0003,
+        "brier": 0.00254,
+        "confusion_matrix": {
+          "tn": 20223,
+          "fp": 6,
+          "fn": 73,
+          "tp": 9635
+        }
+      },
+      "HTTPS+HP": {
+        "n": 22649,
+        "accuracy": 0.9965,
+        "precision": 0.9975,
+        "recall": 0.9698,
+        "f1": 0.9834,
+        "roc_auc": 0.9878,
+        "pr_auc": 0.9809,
+        "fpr": 0.0003,
+        "brier": 0.00336,
+        "confusion_matrix": {
+          "tn": 20223,
+          "fp": 6,
+          "fn": 73,
+          "tp": 2347
+        }
+      }
+    }
+  }
+}

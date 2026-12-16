@@ -1,0 +1,46 @@
+{
+  "model_id": "CrabInHoney/urlbert-tiny-v4-phishing-classifier",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "fp16": true,
+  "epochs": 3,
+  "batch_size": 256,
+  "lr": 5e-05,
+  "max_len": 64,
+  "total_train_seconds": 287.9,
+  "best_val_f1": 0.9977,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.06235,
+      "epoch_seconds": 95.9,
+      "val": {
+        "accuracy": 0.9979,
+        "f1": 0.9975,
+        "roc_auc": 0.9988,
+        "pr_auc": 0.999
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.01023,
+      "epoch_seconds": 95.7,
+      "val": {
+        "accuracy": 0.998,
+        "f1": 0.9976,
+        "roc_auc": 0.999,
+        "pr_auc": 0.9991
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.00933,
+      "epoch_seconds": 96.1,
+      "val": {
+        "accuracy": 0.998,
+        "f1": 0.9977,
+        "roc_auc": 0.999,
+        "pr_auc": 0.9991
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+﻿torch
+transformers
+huggingface_hub
+scikit-learn
+lightgbm
+xgboost
+pandas
+numpy
+scipy
+tldextract
+joblib
+requests
+psutil
