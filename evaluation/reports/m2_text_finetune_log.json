@@ -1,0 +1,91 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "max_len": 256,
+  "batch_size": 16,
+  "epochs": 3,
+  "lr": 2e-05,
+  "runs": {
+    "cybersectony_finetuned": {
+      "model_id": "cybersectony/phishing-email-detection-distilbert_v2.4.1",
+      "save_dir": "models\\text\\cybersectony_finetuned",
+      "total_train_seconds": 196.9,
+      "best_val_f1": 1.0,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.14643,
+          "epoch_seconds": 65.4,
+          "val": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.0162,
+          "epoch_seconds": 65.5,
+          "val": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.00372,
+          "epoch_seconds": 65.8,
+          "val": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0
+          }
+        }
+      ]
+    },
+    "distilbert_general_finetuned": {
+      "model_id": "distilbert-base-uncased",
+      "save_dir": "models\\text\\distilbert_general_finetuned",
+      "total_train_seconds": 198.2,
+      "best_val_f1": 1.0,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.15117,
+          "epoch_seconds": 65.9,
+          "val": {
+            "accuracy": 0.9942,
+            "f1": 0.9922,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.00919,
+          "epoch_seconds": 65.5,
+          "val": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.00344,
+          "epoch_seconds": 66.3,
+          "val": {
+            "accuracy": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0
+          }
+        }
+      ]
+    }
+  }
+}

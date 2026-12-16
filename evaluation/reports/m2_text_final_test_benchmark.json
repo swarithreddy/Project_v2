@@ -1,0 +1,196 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "test_rows": 1334,
+  "models": {
+    "tfidf_logreg": {
+      "ms_per_100_emails": 109.38,
+      "held_out_test": {
+        "n": 1334,
+        "accuracy": 0.9978,
+        "precision": 0.9938,
+        "recall": 0.9969,
+        "f1": 0.9953,
+        "roc_auc": 0.9991,
+        "pr_auc": 0.9985,
+        "fpr": 0.002,
+        "brier": 0.01273,
+        "confusion_matrix": {
+          "tn": 1010,
+          "fp": 2,
+          "fn": 1,
+          "tp": 321
+        },
+        "hard_ham_fpr": 0.0
+      },
+      "ood_modern_probe": {
+        "n": 12,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "roc_auc": 0.75,
+        "pr_auc": 0.6917,
+        "fpr": 1.0,
+        "brier": 0.35121,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 6,
+          "fn": 0,
+          "tp": 6
+        }
+      }
+    },
+    "tfidf_lightgbm": {
+      "ms_per_100_emails": 108.75,
+      "held_out_test": {
+        "n": 1334,
+        "accuracy": 0.9963,
+        "precision": 0.9907,
+        "recall": 0.9938,
+        "f1": 0.9922,
+        "roc_auc": 0.9998,
+        "pr_auc": 0.9995,
+        "fpr": 0.003,
+        "brier": 0.00366,
+        "confusion_matrix": {
+          "tn": 1009,
+          "fp": 3,
+          "fn": 2,
+          "tp": 320
+        },
+        "hard_ham_fpr": 0.0
+      },
+      "ood_modern_probe": {
+        "n": 12,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.8333,
+        "f1": 0.625,
+        "roc_auc": 0.5833,
+        "pr_auc": 0.7002,
+        "fpr": 0.8333,
+        "brier": 0.44352,
+        "confusion_matrix": {
+          "tn": 1,
+          "fp": 5,
+          "fn": 1,
+          "tp": 5
+        }
+      }
+    },
+    "cybersectony_zeroshot": {
+      "ms_per_100_emails": 307.48,
+      "held_out_test": {
+        "n": 1334,
+        "accuracy": 0.9415,
+        "precision": 0.9388,
+        "recall": 0.8106,
+        "f1": 0.87,
+        "roc_auc": 0.9841,
+        "pr_auc": 0.956,
+        "fpr": 0.0168,
+        "brier": 0.05364,
+        "confusion_matrix": {
+          "tn": 995,
+          "fp": 17,
+          "fn": 61,
+          "tp": 261
+        },
+        "hard_ham_fpr": 0.1333
+      },
+      "ood_modern_probe": {
+        "n": 12,
+        "accuracy": 0.75,
+        "precision": 0.7143,
+        "recall": 0.8333,
+        "f1": 0.7692,
+        "roc_auc": 0.8333,
+        "pr_auc": 0.8965,
+        "fpr": 0.3333,
+        "brier": 0.25045,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 2,
+          "fn": 1,
+          "tp": 5
+        }
+      }
+    },
+    "cybersectony_finetuned": {
+      "ms_per_100_emails": 292.98,
+      "held_out_test": {
+        "n": 1334,
+        "accuracy": 0.9798,
+        "precision": 0.9251,
+        "recall": 0.9969,
+        "f1": 0.9596,
+        "roc_auc": 0.9989,
+        "pr_auc": 0.9974,
+        "fpr": 0.0257,
+        "brier": 0.01791,
+        "confusion_matrix": {
+          "tn": 986,
+          "fp": 26,
+          "fn": 1,
+          "tp": 321
+        },
+        "hard_ham_fpr": 0.0667
+      },
+      "ood_modern_probe": {
+        "n": 12,
+        "accuracy": 0.5833,
+        "precision": 0.5455,
+        "recall": 1.0,
+        "f1": 0.7059,
+        "roc_auc": 0.8056,
+        "pr_auc": 0.8766,
+        "fpr": 0.8333,
+        "brier": 0.41492,
+        "confusion_matrix": {
+          "tn": 1,
+          "fp": 5,
+          "fn": 0,
+          "tp": 6
+        }
+      }
+    },
+    "distilbert_general_ft": {
+      "ms_per_100_emails": 291.28,
+      "held_out_test": {
+        "n": 1334,
+        "accuracy": 0.9873,
+        "precision": 0.9525,
+        "recall": 0.9969,
+        "f1": 0.9742,
+        "roc_auc": 0.9997,
+        "pr_auc": 0.9993,
+        "fpr": 0.0158,
+        "brier": 0.00969,
+        "confusion_matrix": {
+          "tn": 996,
+          "fp": 16,
+          "fn": 1,
+          "tp": 321
+        },
+        "hard_ham_fpr": 0.0
+      },
+      "ood_modern_probe": {
+        "n": 12,
+        "accuracy": 0.5833,
+        "precision": 0.5455,
+        "recall": 1.0,
+        "f1": 0.7059,
+        "roc_auc": 0.6944,
+        "pr_auc": 0.6496,
+        "fpr": 0.8333,
+        "brier": 0.41583,
+        "confusion_matrix": {
+          "tn": 1,
+          "fp": 5,
+          "fn": 0,
+          "tp": 6
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "original_rows": 6490,
+  "deduplicated_rows": 6258,
+  "removed_duplicates": 232,
+  "sender_overlap_train_val": 0,
+  "sender_overlap_train_test": 0,
+  "sender_overlap_val_test": 0,
+  "splits": {
+    "train": {
+      "rows": 4057,
+      "pct": 64.83,
+      "unique_senders": 1557,
+      "phish_rate": 0.3715,
+      "hard_ham_count": 190
+    },
+    "val": {
+      "rows": 867,
+      "pct": 13.85,
+      "unique_senders": 346,
+      "phish_rate": 0.3702,
+      "hard_ham_count": 43
+    },
+    "test": {
+      "rows": 1334,
+      "pct": 21.32,
+      "unique_senders": 313,
+      "phish_rate": 0.2414,
+      "hard_ham_count": 15
+    }
+  }
+}

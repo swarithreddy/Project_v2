@@ -1,0 +1,35 @@
+{
+  "total_parsed": 6490,
+  "by_subgroup": {
+    "sa_easy_ham": 3900,
+    "nazario_phish": 2340,
+    "sa_hard_ham": 250
+  },
+  "by_label": {
+    "0": 4150,
+    "1": 2340
+  },
+  "tiny_under_20_chars": 0,
+  "exact_duplicate_texts": 231,
+  "conflicting_label_texts": 0,
+  "unique_sender_domains": 2229,
+  "median_char_len_by_label": {
+    "0": 977.0,
+    "1": 503.0
+  },
+  "nazario_files": [
+    "phishing-2025",
+    "phishing-2024",
+    "phishing-2023",
+    "phishing-2022",
+    "phishing-2021",
+    "phishing-2020",
+    "phishing-2019",
+    "phishing-2018"
+  ],
+  "spamassassin_archives": [
+    "20030228_easy_ham.tar.bz2",
+    "20030228_easy_ham_2.tar.bz2",
+    "20030228_hard_ham.tar.bz2"
+  ]
+}
