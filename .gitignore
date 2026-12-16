@@ -1,0 +1,11 @@
+﻿.venv/
+__pycache__/
+*.pyc
+datasets/raw/
+datasets/processed/
+models/**/*.pt
+models/**/*.pkl
+models/**/*.bin
+models/**/*.safetensors
+*.db
+.env

@@ -1,0 +1,196 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "cpu_physical_cores": 6,
+    "cpu_logical_cores": 12,
+    "ram_gb": 15.4,
+    "free_disk_gb": 151.42,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB"
+  },
+  "shortlisted_models": {
+    "text_specialized": [
+      {
+        "repo_id": "cybersectony/phishing-email-detection-distilbert_v2.4.1",
+        "available": true,
+        "license": "apache-2.0",
+        "weight_size_mb": 255.4,
+        "downloads_30d": 310996,
+        "pipeline_tag": "text-classification",
+        "datasets_tagged": [
+          "cybersectony/PhishingEmailDetectionv2.0"
+        ]
+      },
+      {
+        "repo_id": "ealvaradob/bert-finetuned-phishing",
+        "available": true,
+        "license": "apache-2.0",
+        "weight_size_mb": 1278.6,
+        "downloads_30d": 4058,
+        "pipeline_tag": "text-classification",
+        "datasets_tagged": [
+          "ealvaradob/phishing-dataset"
+        ]
+      }
+    ],
+    "text_general": [
+      {
+        "repo_id": "distilbert-base-uncased",
+        "available": true,
+        "license": "apache-2.0",
+        "weight_size_mb": 255.5,
+        "downloads_30d": 3487693,
+        "pipeline_tag": "fill-mask",
+        "datasets_tagged": [
+          "bookcorpus",
+          "wikipedia"
+        ]
+      },
+      {
+        "repo_id": "microsoft/deberta-v3-small",
+        "available": true,
+        "license": "mit",
+        "weight_size_mb": 272.8,
+        "downloads_30d": 363786,
+        "pipeline_tag": "fill-mask",
+        "datasets_tagged": []
+      }
+    ],
+    "url_specialized": [
+      {
+        "repo_id": "CrabInHoney/urlbert-tiny-v4-phishing-classifier",
+        "available": true,
+        "license": "apache-2.0",
+        "weight_size_mb": 14.1,
+        "downloads_30d": 1263,
+        "pipeline_tag": "text-classification",
+        "datasets_tagged": [
+          "ealvaradob/phishing-dataset"
+        ]
+      },
+      {
+        "repo_id": "r3ddkahili/final-complete-malicious-url-model",
+        "available": true,
+        "license": "apache-2.0",
+        "weight_size_mb": 417.7,
+        "downloads_30d": 108,
+        "pipeline_tag": "text-classification",
+        "datasets_tagged": []
+      }
+    ],
+    "vision_general": [
+      {
+        "repo_id": "openai/clip-vit-base-patch32",
+        "available": true,
+        "license": "unspecified",
+        "weight_size_mb": 577.2,
+        "downloads_30d": 15613906,
+        "pipeline_tag": "zero-shot-image-classification",
+        "datasets_tagged": []
+      },
+      {
+        "repo_id": "timm/mobilenetv3_large_100.ra_in1k",
+        "available": true,
+        "license": "apache-2.0",
+        "weight_size_mb": 21.0,
+        "downloads_30d": 109760,
+        "pipeline_tag": "image-classification",
+        "datasets_tagged": [
+          "imagenet-1k"
+        ]
+      },
+      {
+        "repo_id": "facebook/convnext-tiny-224",
+        "available": true,
+        "license": "apache-2.0",
+        "weight_size_mb": 109.1,
+        "downloads_30d": 29224,
+        "pipeline_tag": "image-classification",
+        "datasets_tagged": [
+          "imagenet-1k"
+        ]
+      }
+    ],
+    "html_general": [
+      {
+        "repo_id": "microsoft/codebert-base",
+        "available": true,
+        "license": "unspecified",
+        "weight_size_mb": 475.5,
+        "downloads_30d": 145696,
+        "pipeline_tag": "feature-extraction",
+        "datasets_tagged": []
+      },
+      {
+        "repo_id": "microsoft/markuplm-base",
+        "available": true,
+        "license": "unspecified",
+        "weight_size_mb": 263.7,
+        "downloads_30d": 127018,
+        "pipeline_tag": "unknown",
+        "datasets_tagged": []
+      }
+    ]
+  },
+  "discovered_hf_models": {
+    "phishing_top": [
+      {
+        "error": "HfApi.list_models() got an unexpected keyword argument 'direction'"
+      }
+    ],
+    "phishing_html": [
+      {
+        "error": "HfApi.list_models() got an unexpected keyword argument 'direction'"
+      }
+    ],
+    "phishing_url": [
+      {
+        "error": "HfApi.list_models() got an unexpected keyword argument 'direction'"
+      }
+    ]
+  },
+  "datasets": {
+    "web_sources": {
+      "PhiUSIIL_UCI": {
+        "url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+        "status_code": 200,
+        "reachable": true
+      },
+      "Nazario_Phishing_Corpus": {
+        "url": "https://monkey.org/~jose/phishing/",
+        "status_code": 200,
+        "reachable": true
+      },
+      "SpamAssassin_Public_Corpus": {
+        "url": "https://spamassassin.apache.org/old/publiccorpus/",
+        "status_code": 200,
+        "reachable": true
+      }
+    },
+    "github_vision_html_repos": {
+      "lindsey98/Phishpedia": {
+        "reachable": true,
+        "license": "CC0-1.0",
+        "stars": 360,
+        "updated_at": "2026-11-19T22:13:46Z"
+      },
+      "lindsey98/PhishIntention": {
+        "reachable": true,
+        "license": "CC0-1.0",
+        "stars": 264,
+        "updated_at": "2026-11-18T07:00:00Z"
+      },
+      "S-Abdelnabi/VisualPhishNet": {
+        "reachable": true,
+        "license": "unspecified",
+        "stars": 30,
+        "updated_at": "2026-01-18T14:54:16Z"
+      }
+    },
+    "hf_phishing_datasets": [
+      {
+        "error": "HfApi.list_datasets() got an unexpected keyword argument 'direction'"
+      }
+    ]
+  }
+}
