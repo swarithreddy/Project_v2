@@ -1,0 +1,58 @@
+{
+  "checkpoints": {
+    "text": "models/text/distilbert_general_finetuned",
+    "url": "models/url/urlbert_tiny_finetuned",
+    "html_neural": "models/html/codebert_finetuned",
+    "html_dom": "models/html/lightgbm_html_baseline.pkl",
+    "vision": "models/vision/convnext_tiny/best.pt"
+  },
+  "platt_calibrators": {
+    "text": {
+      "a": 1.380989,
+      "b": 0.101764
+    },
+    "url": {
+      "a": 0.352938,
+      "b": -3.558051
+    },
+    "html_neural": {
+      "a": 0.526894,
+      "b": -0.361232
+    },
+    "html_dom": {
+      "a": 0.587233,
+      "b": -0.037286
+    },
+    "vision": {
+      "a": 0.566559,
+      "b": 0.15386
+    }
+  },
+  "track_a_web_meta": {
+    "features": [
+      "url",
+      "html_neural",
+      "html_dom"
+    ],
+    "weights": [
+      2.1117,
+      0.7077,
+      0.5258
+    ],
+    "intercept": 0.7281,
+    "val_optimal_threshold": 0.31
+  },
+  "track_b_vision_meta": {
+    "features": [
+      "url",
+      "vision"
+    ],
+    "weights": [
+      0.5979,
+      0.9269
+    ],
+    "intercept": 0.2558,
+    "val_optimal_threshold": 0.23
+  },
+  "vision_standalone_val_threshold": 0.2
+}

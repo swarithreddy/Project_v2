@@ -1,0 +1,126 @@
+{
+  "brains": {
+    "url": [
+      {
+        "path": "models\\url\\lightgbm_url_baseline.pkl",
+        "type": "file",
+        "size_mb": 2.66
+      },
+      {
+        "path": "models\\url\\random_forest_url_baseline.pkl",
+        "type": "file",
+        "size_mb": 31.62
+      },
+      {
+        "path": "models\\url\\urlbert_tiny_finetuned",
+        "type": "dir",
+        "size_mb": 14.09,
+        "sample_files": [
+          "config.json",
+          "model.safetensors",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      {
+        "path": "models\\url\\xgboost_url_baseline.pkl",
+        "type": "file",
+        "size_mb": 0.79
+      }
+    ],
+    "text": [
+      {
+        "path": "models\\text\\cybersectony_finetuned",
+        "type": "dir",
+        "size_mb": 256.11,
+        "sample_files": [
+          "config.json",
+          "model.safetensors",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      {
+        "path": "models\\text\\distilbert_general_finetuned",
+        "type": "dir",
+        "size_mb": 256.1,
+        "sample_files": [
+          "config.json",
+          "model.safetensors",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      {
+        "path": "models\\text\\tfidf_lgbm_baseline.pkl",
+        "type": "file",
+        "size_mb": 3.5
+      },
+      {
+        "path": "models\\text\\tfidf_logreg_baseline.pkl",
+        "type": "file",
+        "size_mb": 1.72
+      }
+    ],
+    "html": [
+      {
+        "path": "models\\html\\codebert_finetuned",
+        "type": "dir",
+        "size_mb": 478.91,
+        "sample_files": [
+          "config.json",
+          "model.safetensors",
+          "tokenizer.json",
+          "tokenizer_config.json"
+        ]
+      },
+      {
+        "path": "models\\html\\lightgbm_html_baseline.pkl",
+        "type": "file",
+        "size_mb": 1.32
+      },
+      {
+        "path": "models\\html\\random_forest_html_baseline.pkl",
+        "type": "file",
+        "size_mb": 26.87
+      },
+      {
+        "path": "models\\html\\xgboost_html_baseline.pkl",
+        "type": "file",
+        "size_mb": 1.07
+      }
+    ],
+    "vision": [
+      {
+        "path": "models\\vision\\convnext_tiny",
+        "type": "dir",
+        "size_mb": 106.18,
+        "sample_files": [
+          "best.pt"
+        ]
+      },
+      {
+        "path": "models\\vision\\mobilenetv3_large",
+        "type": "dir",
+        "size_mb": 16.22,
+        "sample_files": [
+          "best.pt"
+        ]
+      }
+    ]
+  },
+  "paired_coverage": {
+    "phish360_url_plus_html": {
+      "val_rows": 1577,
+      "test_rows": 1576,
+      "val_phish_rate": 0.3951,
+      "test_phish_rate": 0.3947
+    },
+    "hf_vision_url_plus_screenshot": {
+      "val_total": 242,
+      "val_with_url": 214,
+      "test_total": 242,
+      "test_with_url": 212
+    }
+  }
+}
