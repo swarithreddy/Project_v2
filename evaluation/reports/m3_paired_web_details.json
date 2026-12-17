@@ -1,0 +1,121 @@
+{
+  "phish360": {
+    "url": "https://raw.githubusercontent.com/almakhamreh/Multimodal-Phishing-Benchmarks/main/README.md",
+    "readme_text": "# Exploratory Data Analysis & Benchmarking of Anti-phishing Datasets\n\n## Overview\nThis repository serves as a **Benchmark Assessment Tool** for researchers in the anti-phishing domain. It provides comprehensive Exploratory Data Analysis (EDA) on five major multimodal datasets: **Phish360**, **PWD2016**, **PhishIntention**, **PILWD-134K**, and **VanNL126k**.\n\nThe primary goal is to enable researchers to quantitatively assess the **quality**, **integrity**, and **diversity** of these datasets before selecting them for training or benchmarking their models.\n\n## Key Features\n\n- **Quality vs. Quantity Assessment:** We move beyond simple \"sample counts\" to analyze the *true* uniqueness of content (HTML, Text, Images) versus URLs.\n- **Multimodal Integrity:** Verification of valid data across all modalities (URL validity, HTML parsing success, Screenshot resolution consistency).\n- **Comparative Benchmarking:** A dedicated [Comparative Analysis Notebook](notebooks/comparative/Comparative_Analysis.ipynb) aggregates metrics across all datasets to visualize the trade-offs between dataset size and content repetition.\n- **Granular Insights:** Detailed breakdown of Language distribution, TLD/Domain diversity, and Text Extraction quality for each dataset.\n\n## Key Findings Summary\nOur analysis reveals critical distinctions between datasets:\n- **Phish360:** Maintains high content uniqueness (~92%) and linguistic diversity, making it a robust choice for generalization.\n- **Benchmarks (e.g., PWD2016):** While containing unique URLs, they often suffer from massive content duplication (low content uniqueness <15%), potentially inflating performance metrics if not accounted for.\n\n## Data Files\n\nBelow are links to download Parquet files for the datasets analyzed.\n\n| Dataset Name | Dataset Size |  File Type              | Size in GB   |  Download Link   |\n|--------------|---------------|---------|-------------------------------------------|--------------|\n| **Phish360 (ours)** | ~11k | Parquet Files    | 0.6 GB | [Download](https://drive.google.com/drive/u/1/folders/1ulQYtb63pZlhgcKMuTeiDze1onsY1yKT)  |\n| PWD2016       | 30k | Parquet Files    |  1.1 GB | [Download](https://drive.google.com/drive/folders/1IWip7RW_p8iISYMAT-Db_pFIp4BWb_sn?usp=drive_link)  |\n| PhishIntention | ~58k | Parquet Files    | 2.5 GB | [Download](https://drive.google.com/drive/folders/1VsApDC3kYFu7HJ2joYN-klG4jIvOQLkQ?usp=drive_link) | \n| VanNL126k | ~126k| Parquet Files    |  5.12 GB | [Download](https://drive.google.com/drive/folders/1JzcYGREyEewglE-uWWZqdQA8Sz0iBiWh?usp=drive_link) |\n| PILWD-134K | ~134k | Parquet Files    |  8.36 GB | [Download](https://drive.google.com/drive/u/2/folders/1TYwUehoq4pFGYnvn8iXQqtSbS788mgLi)  |\n\n## Repository Structure\n```\nMultimodal-Phishing-Benchmarks/\n\u251c\u2500\u2500 notebooks/\n\u2502   \u251c\u2500\u2500 individual/           # Individual dataset EDA notebooks\n\u2502   \u2502   \u251c\u2500\u2500 Phish360 EDA PQ.ipynb\n\u2502   \u2502   \u251c\u2500\u2500 PWD2016 EDA PQ.ipynb\n\u2502   \u2502   \u251c\u2500\u2500 PhishIntention EDA PQ.ipynb\n\u2502   \u2502   \u251c\u2500\u2500 PILWD-134K EDA PQ.ipynb\n\u2502   \u2502   \u2514\u2500\u2500 VanNL126k EDA PQ.ipynb\n\u2502   \u2514\u2500\u2500 comparative/          # Cross-dataset comparison\n\u2502       \u2514\u2500\u2500 Comparative_Analysis.ipynb\n\u251c\u2500\u2500 scripts/                  # Reproducibility: metric generation code\n\u2502   \u2514\u2500\u2500 comprehensive_analysis.py  # Generates all plots and metrics\n\u251c\u2500\u2500 results/\n\u2502   \u251c\u2500\u2500 plots/               # Generated visualizations (6 plots)\n\u2502   \u2514\u2500\u2500 metrics/             # Metric CSV files (6 files)\n\u2514\u2500\u2500 README.md\n```\n\n> **\ud83d\udccc Note on Scripts:** The `scripts/` folder contains the source code used to generate all metrics and visualizations in `results/`. This ensures **reproducibility** - researchers can verify our methodology and regenerate results independently.\n\n## Notebooks\n1. **Individual Dataset EDAs:**\n   - [Phish360 EDA](notebooks/individual/Phish360%20EDA%20PQ.ipynb)\n   - [PWD2016 EDA](notebooks/individual/PWD2016%20EDA%20PQ.ipynb)\n   - [PhishIntention EDA](notebooks/individual/PhishIntention%20EDA%20PQ.ipynb)\n   - [VanNL126k EDA](notebooks/individual/VanNL126k%20EDA%20PQ.ipynb)\n   - [PILWD-134K EDA](notebooks/individual/PILWD-134K%20EDA%20PQ.ipynb)\n\n2. **Comparative Analysis:**\n   - [Comprehensive Benchmarking](notebooks/comparative/Comparative_Analysis.ipynb) *(7-dimensional quality assessment)*\n\n## Contact Information\n\n- **Email:** almakhamrehahmad@gmail.com\n- **LinkedIn:** [https://www.linkedin.com/in/ahmadalmakhamreh/](https://www.linkedin.com/in/ahmadalmakhamreh/)\n- **GitHub:** [https://github.com/almakhamreh](https://github.com/almakhamreh)\n\n## References\n\nHere are some useful resources for further reading:\n\n- [PWD2016](https://www.researchgate.net/profile/Colin-Choon-Lin-Tan/publication/329554848_Building_Standard_Offline_Anti-phishing_Dataset_for_Benchmarking/links/5c0f24374585157ac1b9194e/Building-Standard-Offline-Anti-phishing-Dataset-for-Benchmarking.pdf): In depth description about the PWD2016 dataset by the authors.\n  - Chiew, K. L., Chang, E. H., Tan, C. L., Abdullah, J., & Yong, K. S. C. (2018). Building standard offline anti-phishing dataset for benchmarking. International Journal of Engineering & Technology, 7(4.31), 7-14.\n- [PhishIntention](https://www.usenix.org/system/files/sec22-liu-ruofan.pdf): The paper that introduced the PhishIntention dataset.\n    - Liu, R., Lin, Y., Yang, X., Ng, S. H., Divakaran, D. M., & Dong, J. S. (2022). Inferring phishing intention via webpage appearance and dynamics: A deep vision based approach. In 31st USENIX Security Symposium (USENIX Security 22) (pp. 1633-1650).\n- [VanNL126k](https://dl.acm.org/doi/abs/10.1145/3465481.3470112): The paper that introduced the VanNL126k dataset.\n  - Van Dooremaal, B., Burda, P., Allodi, L., & Zannone, N. (2021, August). Combining text and visual features to improve the identification of cloned webpages for early phishing detection. In Proceedings of the 16th International Conference on Availability, Reliability and Security (pp. 1-10).\n- [PILWD-134K](https://www.sciencedirect.com/science/article/pii/S0957417422012301): The paper that introduced the PILWD-134k dataset.\n  - S\u00e1nchez-Paniagua, M., Fidalgo, E., Alegre, E., & Alaiz-Rodr\u00edguez, R. (2022). Phishing websites detection using a novel multipurpose dataset and web technologies features. Expert Systems with Applications, 207, 118010.\n\nFeel free to explore these references for additional insights and information!\n"
+  },
+  "phishintention_phishpedia": {
+    "lindsey98/PhishIntention": {
+      "branch": "main",
+      "links": [
+        "https://pytorch.org/get-started/locally/"
+      ]
+    },
+    "lindsey98/Phishpedia": {
+      "branch": "main",
+      "links": [
+        "https://drive.google.com/file/d/12ypEMPRQ43zGRqHGut0Esq2z5en0DH4g/view?usp=drive_link",
+        "https://drive.google.com/file/d/12ypEMPRQ43zGRqHGut0Esq2z5en0DH4g/view?usp=drive_link",
+        "https://drive.google.com/file/d/12ypEMPRQ43zGRqHGut0Esq2z5en0DH4g/view?usp=drive_link"
+      ]
+    }
+  },
+  "hf_datasets": {
+    "shresthsamyak/phishing-website-screenshots": {
+      "license": "other",
+      "downloads_30d": 2137,
+      "total_size_mb": 5556.4,
+      "sample_files": [
+        {
+          "file": "README.md",
+          "mb": 0.0
+        },
+        {
+          "file": "legitimate/111_wales_nhs_uk/homepage.png",
+          "mb": 0.52
+        },
+        {
+          "file": "legitimate/1177/homepage.png",
+          "mb": 0.12
+        },
+        {
+          "file": "legitimate/1199seiu_funds/checkout.png",
+          "mb": 0.68
+        },
+        {
+          "file": "legitimate/1199seiu_funds/dashboard.png",
+          "mb": 0.58
+        },
+        {
+          "file": "legitimate/1199seiu_funds/homepage.png",
+          "mb": 1.23
+        },
+        {
+          "file": "legitimate/1199seiu_funds/signup.png",
+          "mb": 0.09
+        },
+        {
+          "file": "legitimate/15min/homepage.png",
+          "mb": 0.32
+        }
+      ]
+    },
+    "gpm123/phishing-website-screenshots": {
+      "license": "other",
+      "downloads_30d": 1862,
+      "total_size_mb": 5556.4,
+      "sample_files": [
+        {
+          "file": "README.md",
+          "mb": 0.0
+        },
+        {
+          "file": "legitimate/111_wales_nhs_uk/homepage.png",
+          "mb": 0.52
+        },
+        {
+          "file": "legitimate/1177/homepage.png",
+          "mb": 0.12
+        },
+        {
+          "file": "legitimate/1199seiu_funds/checkout.png",
+          "mb": 0.68
+        },
+        {
+          "file": "legitimate/1199seiu_funds/dashboard.png",
+          "mb": 0.58
+        },
+        {
+          "file": "legitimate/1199seiu_funds/homepage.png",
+          "mb": 1.23
+        },
+        {
+          "file": "legitimate/1199seiu_funds/signup.png",
+          "mb": 0.09
+        },
+        {
+          "file": "legitimate/15min/homepage.png",
+          "mb": 0.32
+        }
+      ]
+    },
+    "h1tak3/phishing-html-tokenized": {
+      "license": "unspecified",
+      "downloads_30d": 31,
+      "total_size_mb": 8.0,
+      "sample_files": [
+        {
+          "file": "README.md",
+          "mb": 0.0
+        },
+        {
+          "file": "data/train-00000-of-00001.parquet",
+          "mb": 6.37
+        },
+        {
+          "file": "data/validation-00000-of-00001.parquet",
+          "mb": 1.59
+        }
+      ]
+    }
+  }
+}

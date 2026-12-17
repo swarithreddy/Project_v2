@@ -1,0 +1,49 @@
+{
+  "model_id": "microsoft/codebert-base",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "fp16": true,
+  "max_len": 256,
+  "batch_size": 4,
+  "grad_accum": 4,
+  "epochs": 3,
+  "lr": 2e-05,
+  "median_pruned_chars": 1697.0,
+  "form_retention_rate": 0.9419,
+  "total_train_seconds": 920.3,
+  "best_val_f1": 0.9625,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.29246,
+      "epoch_seconds": 306.6,
+      "val": {
+        "accuracy": 0.9588,
+        "f1": 0.9471,
+        "roc_auc": 0.9902,
+        "pr_auc": 0.9873
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0944,
+      "epoch_seconds": 306.6,
+      "val": {
+        "accuracy": 0.9702,
+        "f1": 0.9622,
+        "roc_auc": 0.9948,
+        "pr_auc": 0.9922
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0502,
+      "epoch_seconds": 305.7,
+      "val": {
+        "accuracy": 0.9702,
+        "f1": 0.9625,
+        "roc_auc": 0.9944,
+        "pr_auc": 0.9909
+      }
+    }
+  ]
+}

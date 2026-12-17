@@ -1,0 +1,157 @@
+{
+  "files": [
+    {
+      "file": "Phish360_legit.parquet",
+      "rows": 6416,
+      "mb": 476.9,
+      "schema": {
+        "dataset_name": "string",
+        "folder_name": "string",
+        "Class": "string",
+        "brand": "string",
+        "URL": "string",
+        "TLD": "string",
+        "Domain": "string",
+        "FLD": "string",
+        "Subdomain": "string",
+        "SSL": "bool",
+        "image_path": "string",
+        "translated_tf_text": "string",
+        "trafilatura_text": "string",
+        "trafilatura_text_language": "string",
+        "translated_bs_text": "string",
+        "BeautifulSoup_text": "string",
+        "BeautifulSoup_text_language": "string",
+        "html2text_text": "string",
+        "lxml_text": "string",
+        "html_extract_text": "string",
+        "full_html": "string",
+        "html_text_language": "string"
+      }
+    },
+    {
+      "file": "Phish360_phish.parquet",
+      "rows": 4332,
+      "mb": 131.54,
+      "schema": {
+        "dataset_name": "string",
+        "folder_name": "string",
+        "Class": "string",
+        "brand": "string",
+        "URL": "string",
+        "TLD": "string",
+        "Domain": "string",
+        "FLD": "string",
+        "Subdomain": "string",
+        "SSL": "bool",
+        "image_path": "string",
+        "translated_tf_text": "string",
+        "trafilatura_text": "string",
+        "trafilatura_text_language": "string",
+        "translated_bs_text": "string",
+        "BeautifulSoup_text": "string",
+        "BeautifulSoup_text_language": "string",
+        "html2text_text": "string",
+        "lxml_text": "string",
+        "html_extract_text": "string",
+        "full_html": "string",
+        "html_text_language": "string",
+        "__index_level_0__": "int64"
+      }
+    }
+  ],
+  "total_rows": 10748,
+  "columns": [
+    "dataset_name",
+    "folder_name",
+    "Class",
+    "brand",
+    "URL",
+    "TLD",
+    "Domain",
+    "FLD",
+    "Subdomain",
+    "SSL",
+    "image_path",
+    "translated_tf_text",
+    "trafilatura_text",
+    "trafilatura_text_language",
+    "translated_bs_text",
+    "BeautifulSoup_text",
+    "BeautifulSoup_text_language",
+    "html2text_text",
+    "lxml_text",
+    "html_extract_text",
+    "full_html",
+    "html_text_language"
+  ],
+  "null_counts": {
+    "dataset_name": 0,
+    "folder_name": 0,
+    "Class": 0,
+    "brand": 0,
+    "URL": 0,
+    "TLD": 125,
+    "Domain": 125,
+    "FLD": 125,
+    "Subdomain": 3519,
+    "SSL": 0,
+    "image_path": 0,
+    "translated_tf_text": 31,
+    "trafilatura_text": 31,
+    "trafilatura_text_language": 41,
+    "translated_bs_text": 23,
+    "BeautifulSoup_text": 23,
+    "BeautifulSoup_text_language": 25,
+    "html2text_text": 14,
+    "lxml_text": 9,
+    "html_extract_text": 23,
+    "full_html": 0,
+    "html_text_language": 0
+  },
+  "detected_columns": {
+    "url": "URL",
+    "label": "Class",
+    "html": "Domain",
+    "image": "image_path"
+  },
+  "raw_label_counts": {
+    "legit": 6416,
+    "phish": 4332
+  },
+  "sample_urls_by_label": {
+    "legit": [
+      "https://www.depicus.com/wake-on-lan/\n",
+      "http://liquidsdr.org/doc/tutorial-fec/\n",
+      "http://www.csgnetwork.com/ctrcalc.html\n",
+      "http://www.dailymusicsheets.com/piano/sheets/\n",
+      "http://www.mylifetime.com/shows/the-client-list\n"
+    ],
+    "phish": [
+      "https://www.ryml-postalsupport.com/banks/retail.santander.co.uk/\n",
+      "https://sparkasse-musterstadt.if-einblick.de/pl/home/konten-und-karten/zahlungsverkehr.html\n",
+      "http://itoken-att.info/\n",
+      "https://fluggersshout.com/app/03dca8f1f999087776dc8252eceb418c/qes.php\n",
+      "http://liquidateam.ga/gi\n"
+    ]
+  },
+  "domain_stats": {
+    "non_empty_urls": 10748,
+    "exact_duplicate_urls": 114,
+    "unique_etld1_domains": 8866,
+    "mixed_label_domains": 7
+  },
+  "html_stats": {
+    "non_null_html": 10623,
+    "non_empty_html_gt50": 5,
+    "median_html_chars": 10.0,
+    "has_form_tag_rate": 0.0
+  },
+  "image_sample_checks": [
+    "type=str, preview=Phish360\\trainval\\L01562_legitimate\\SCREEN-SHOT\\screen_shoot.png",
+    "type=str, preview=Phish360\\trainval\\L01564_legitimate\\SCREEN-SHOT\\screen_shoot.png",
+    "type=str, preview=Phish360\\trainval\\L01565_legitimate\\SCREEN-SHOT\\screen_shoot.png",
+    "type=str, preview=Phish360\\trainval\\L01566_legitimate\\SCREEN-SHOT\\screen_shoot.png",
+    "type=str, preview=Phish360\\trainval\\L01567_legitimate\\SCREEN-SHOT\\screen_shoot.png"
+  ]
+}

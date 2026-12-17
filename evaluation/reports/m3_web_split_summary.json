@@ -1,0 +1,32 @@
+{
+  "source": "Phish360 (URL + full_html)",
+  "original_rows": 10748,
+  "empty_html_dropped": 0,
+  "deduplicated_rows": 10513,
+  "median_html_chars": 39796.5,
+  "has_form_rate": 0.7869,
+  "has_password_rate": 0.3911,
+  "domain_overlap_train_val": 0,
+  "domain_overlap_train_test": 0,
+  "domain_overlap_val_test": 0,
+  "splits": {
+    "train": {
+      "rows": 7360,
+      "pct": 70.01,
+      "unique_etld1": 6200,
+      "phish_rate": 0.3946
+    },
+    "val": {
+      "rows": 1577,
+      "pct": 15.0,
+      "unique_etld1": 1347,
+      "phish_rate": 0.3951
+    },
+    "test": {
+      "rows": 1576,
+      "pct": 14.99,
+      "unique_etld1": 1249,
+      "phish_rate": 0.3947
+    }
+  }
+}

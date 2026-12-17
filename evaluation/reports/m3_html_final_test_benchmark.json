@@ -1,0 +1,86 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "test_rows": 1576,
+  "models": {
+    "random_forest_dom": {
+      "inference_ms_per_100": 6.37,
+      "test_metrics": {
+        "n": 1576,
+        "accuracy": 0.9518,
+        "precision": 0.9239,
+        "recall": 0.9566,
+        "f1": 0.94,
+        "roc_auc": 0.9852,
+        "pr_auc": 0.9768,
+        "fpr": 0.0514,
+        "brier": 0.04144,
+        "confusion_matrix": {
+          "tn": 905,
+          "fp": 49,
+          "fn": 27,
+          "tp": 595
+        }
+      }
+    },
+    "xgboost_dom": {
+      "inference_ms_per_100": 0.56,
+      "test_metrics": {
+        "n": 1576,
+        "accuracy": 0.9486,
+        "precision": 0.9356,
+        "recall": 0.9341,
+        "f1": 0.9348,
+        "roc_auc": 0.9885,
+        "pr_auc": 0.9828,
+        "fpr": 0.0419,
+        "brier": 0.03835,
+        "confusion_matrix": {
+          "tn": 914,
+          "fp": 40,
+          "fn": 41,
+          "tp": 581
+        }
+      }
+    },
+    "lightgbm_dom": {
+      "inference_ms_per_100": 0.49,
+      "test_metrics": {
+        "n": 1576,
+        "accuracy": 0.9524,
+        "precision": 0.9376,
+        "recall": 0.9421,
+        "f1": 0.9399,
+        "roc_auc": 0.9881,
+        "pr_auc": 0.9817,
+        "fpr": 0.0409,
+        "brier": 0.0396,
+        "confusion_matrix": {
+          "tn": 915,
+          "fp": 39,
+          "fn": 36,
+          "tp": 586
+        }
+      }
+    },
+    "codebert_finetuned": {
+      "inference_ms_per_100": 604.41,
+      "test_metrics": {
+        "n": 1576,
+        "accuracy": 0.9645,
+        "precision": 0.9521,
+        "recall": 0.9582,
+        "f1": 0.9551,
+        "roc_auc": 0.9948,
+        "pr_auc": 0.9927,
+        "fpr": 0.0314,
+        "brier": 0.03265,
+        "confusion_matrix": {
+          "tn": 924,
+          "fp": 30,
+          "fn": 26,
+          "tp": 596
+        }
+      }
+    }
+  }
+}

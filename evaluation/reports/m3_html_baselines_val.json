@@ -1,0 +1,173 @@
+{
+  "feature_count": 28,
+  "feature_names": [
+    "html_char_len_log1p",
+    "html_line_count_log1p",
+    "total_tag_count_log1p",
+    "text_to_html_ratio",
+    "has_title",
+    "title_len",
+    "meta_count",
+    "form_count",
+    "external_form_action_count",
+    "empty_or_js_form_action_count",
+    "input_count",
+    "password_input_count",
+    "hidden_input_count",
+    "email_or_text_input_count",
+    "submit_button_count",
+    "iframe_count",
+    "hidden_iframe_count",
+    "script_count",
+    "external_script_count",
+    "inline_script_chars_log1p",
+    "obfuscated_js_hits",
+    "anchor_count",
+    "empty_anchor_ratio",
+    "external_anchor_ratio",
+    "img_count",
+    "css_link_count",
+    "favicon_external",
+    "has_copyright_symbol"
+  ],
+  "models": {
+    "random_forest": {
+      "train_seconds": 0.75,
+      "val_inference_ms_per_100": 5.02,
+      "val_metrics": {
+        "accuracy": 0.9391,
+        "precision": 0.9216,
+        "recall": 0.9246,
+        "f1": 0.9231,
+        "roc_auc": 0.9809,
+        "pr_auc": 0.9728,
+        "fpr": 0.0514,
+        "brier": 0.0492,
+        "confusion_matrix": {
+          "tn": 905,
+          "fp": 49,
+          "fn": 47,
+          "tp": 576
+        }
+      },
+      "top_features": [
+        [
+          "anchor_count",
+          0.1942
+        ],
+        [
+          "total_tag_count_log1p",
+          0.1157
+        ],
+        [
+          "password_input_count",
+          0.0832
+        ],
+        [
+          "empty_anchor_ratio",
+          0.082
+        ],
+        [
+          "external_anchor_ratio",
+          0.0759
+        ],
+        [
+          "img_count",
+          0.0645
+        ]
+      ]
+    },
+    "xgboost": {
+      "train_seconds": 0.48,
+      "val_inference_ms_per_100": 0.23,
+      "val_metrics": {
+        "accuracy": 0.9467,
+        "precision": 0.9411,
+        "recall": 0.923,
+        "f1": 0.9319,
+        "roc_auc": 0.9821,
+        "pr_auc": 0.9763,
+        "fpr": 0.0377,
+        "brier": 0.04359,
+        "confusion_matrix": {
+          "tn": 918,
+          "fp": 36,
+          "fn": 48,
+          "tp": 575
+        }
+      },
+      "top_features": [
+        [
+          "anchor_count",
+          0.2331
+        ],
+        [
+          "password_input_count",
+          0.1535
+        ],
+        [
+          "empty_anchor_ratio",
+          0.0695
+        ],
+        [
+          "favicon_external",
+          0.0541
+        ],
+        [
+          "input_count",
+          0.0515
+        ],
+        [
+          "external_anchor_ratio",
+          0.0506
+        ]
+      ]
+    },
+    "lightgbm": {
+      "train_seconds": 0.41,
+      "val_inference_ms_per_100": 0.51,
+      "val_metrics": {
+        "accuracy": 0.9486,
+        "precision": 0.9329,
+        "recall": 0.9374,
+        "f1": 0.9351,
+        "roc_auc": 0.9811,
+        "pr_auc": 0.9757,
+        "fpr": 0.044,
+        "brier": 0.04304,
+        "confusion_matrix": {
+          "tn": 912,
+          "fp": 42,
+          "fn": 39,
+          "tp": 584
+        }
+      },
+      "top_features": [
+        [
+          "text_to_html_ratio",
+          888.0
+        ],
+        [
+          "anchor_count",
+          853.0
+        ],
+        [
+          "empty_anchor_ratio",
+          772.0
+        ],
+        [
+          "external_anchor_ratio",
+          762.0
+        ],
+        [
+          "title_len",
+          747.0
+        ],
+        [
+          "total_tag_count_log1p",
+          670.0
+        ]
+      ]
+    }
+  }
+}

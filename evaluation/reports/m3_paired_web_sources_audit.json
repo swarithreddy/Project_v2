@@ -1,0 +1,45 @@
+{
+  "phish360_github_readme": {
+    "url": "https://raw.githubusercontent.com/almakhamreh/Multimodal-Phishing-Benchmarks/main/README.md",
+    "status_code": 200,
+    "bytes": 6460,
+    "candidate_download_links": [
+      "https://drive.google.com/drive/u/1/folders/1ulQYtb63pZlhgcKMuTeiDze1onsY1yKT",
+      "https://drive.google.com/drive/folders/1IWip7RW_p8iISYMAT-Db_pFIp4BWb_sn?usp=drive_link",
+      "https://drive.google.com/drive/folders/1VsApDC3kYFu7HJ2joYN-klG4jIvOQLkQ?usp=drive_link",
+      "https://drive.google.com/drive/folders/1JzcYGREyEewglE-uWWZqdQA8Sz0iBiWh?usp=drive_link",
+      "https://drive.google.com/drive/u/2/folders/1TYwUehoq4pFGYnvn8iXQqtSbS788mgLi"
+    ]
+  },
+  "phish360_webpage": {
+    "url": "https://web.cs.hacettepe.edu.tr/~selman/phish360-dataset/",
+    "status_code": 200,
+    "bytes": 42715,
+    "candidate_download_links": [
+      "https://humirlab.com/phish360/"
+    ]
+  },
+  "phishintention_github_readme": {
+    "url": "https://raw.githubusercontent.com/lindsey98/PhishIntention/master/README.md",
+    "status_code": 404,
+    "bytes": 14,
+    "candidate_download_links": []
+  },
+  "hf_multimodal_search": [
+    {
+      "query": "phishing html",
+      "id": "h1tak3/phishing-html-tokenized",
+      "downloads": 31
+    },
+    {
+      "query": "phishing screenshot",
+      "id": "shresthsamyak/phishing-website-screenshots",
+      "downloads": 2137
+    },
+    {
+      "query": "phishing screenshot",
+      "id": "gpm123/phishing-website-screenshots",
+      "downloads": 1862
+    }
+  ]
+}

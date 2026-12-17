@@ -11,3 +11,10 @@ tldextract
 joblib
 requests
 psutil
+gdown
+pyarrow
+beautifulsoup4
+lxml
+pillow
+imagehash
+timm
