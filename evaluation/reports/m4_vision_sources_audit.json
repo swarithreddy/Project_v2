@@ -1,0 +1,20 @@
+{
+  "phish360_hacettepe": {
+    "url": "https://web.cs.hacettepe.edu.tr/~selman/phish360-dataset/",
+    "status": 200,
+    "links": [
+      "https://humirlab.com/phish360/"
+    ]
+  },
+  "phish360_humirlab": {
+    "url": "https://humirlab.com/phish360/",
+    "error": "HTTPSConnectionPool(host='humirlab.com', port=443): Max retries exceeded with url: /phish360/ (Caused by NameResolutionError(\"HTTPSConnection(host='humirlab.com"
+  },
+  "phishpedia_readme": {
+    "url": "https://raw.githubusercontent.com/lindsey98/Phishpedia/main/README.md",
+    "status": 200,
+    "links": [
+      "https://drive.google.com/file/d/12ypEMPRQ43zGRqHGut0Esq2z5en0DH4g/view?usp=drive_link"
+    ]
+  }
+}

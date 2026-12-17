@@ -1,0 +1,57 @@
+{
+  "total_rows": 8370,
+  "by_label": {
+    "0": {
+      "total": 7924,
+      "with_url_metadata": 7129,
+      "is_blank": 0,
+      "is_captcha": 0,
+      "is_error_page": 0,
+      "clean_rows": 7924,
+      "unique_folders": 6005,
+      "duplicate_image_hashes": 122,
+      "est_clean_size_mb": 5393.9,
+      "top_resolutions": {
+        "1920x1080": 7129,
+        "-1x-1": 795
+      },
+      "top_page_types": {
+        "homepage": 3022,
+        "unknown": 2261,
+        "missing": 795,
+        "dashboard": 523,
+        "signup": 437
+      }
+    },
+    "1": {
+      "total": 446,
+      "with_url_metadata": 336,
+      "is_blank": 0,
+      "is_captcha": 0,
+      "is_error_page": 0,
+      "clean_rows": 446,
+      "unique_folders": 398,
+      "duplicate_image_hashes": 31,
+      "est_clean_size_mb": 124.4,
+      "top_resolutions": {
+        "1920x1080": 336,
+        "-1x-1": 110
+      },
+      "top_page_types": {
+        "unknown": 178,
+        "missing": 110,
+        "homepage": 97,
+        "login": 30,
+        "signup": 11
+      }
+    }
+  },
+  "cross_class_hash_overlap": 9,
+  "cross_class_folder_overlap": 26,
+  "proposed_balanced_subset": {
+    "phish_count": 446,
+    "legit_count": 1338,
+    "total_images": 1784,
+    "est_download_mb": 838.7
+  }
+}

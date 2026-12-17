@@ -1,0 +1,38 @@
+{
+  "source": "shresthsamyak/phishing-website-screenshots",
+  "selected_count": 1624,
+  "download_failed": 0,
+  "corrupt_dropped": 0,
+  "blank_low_std_dropped": 10,
+  "cross_class_phash_dropped": 2,
+  "within_class_phash_dups_dropped": 6,
+  "final_clean_images": 1604,
+  "folder_overlap_all_pairs": 0,
+  "phash_overlap_all_pairs": 0,
+  "splits": {
+    "train": {
+      "rows": 1120,
+      "pct": 69.83,
+      "unique_folders": 1016,
+      "phish_count": 270,
+      "legit_count": 850,
+      "phish_rate": 0.2411
+    },
+    "val": {
+      "rows": 242,
+      "pct": 15.09,
+      "unique_folders": 222,
+      "phish_count": 60,
+      "legit_count": 182,
+      "phish_rate": 0.2479
+    },
+    "test": {
+      "rows": 242,
+      "pct": 15.09,
+      "unique_folders": 221,
+      "phish_count": 59,
+      "legit_count": 183,
+      "phish_rate": 0.2438
+    }
+  }
+}

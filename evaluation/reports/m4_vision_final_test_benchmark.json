@@ -1,0 +1,51 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "test_rows": 242,
+  "hard_neg_legit_count": 81,
+  "models": {
+    "mobilenetv3_large": {
+      "arch": "mobilenetv3_large_100",
+      "ms_per_100_images": 784.21,
+      "test_metrics": {
+        "n": 242,
+        "accuracy": 0.8554,
+        "precision": 0.6935,
+        "recall": 0.7288,
+        "f1": 0.7107,
+        "roc_auc": 0.8525,
+        "pr_auc": 0.7126,
+        "fpr": 0.1038,
+        "hard_neg_fpr": 0.1481,
+        "brier": 0.1377,
+        "confusion_matrix": {
+          "tn": 164,
+          "fp": 19,
+          "fn": 16,
+          "tp": 43
+        }
+      }
+    },
+    "convnext_tiny": {
+      "arch": "convnext_tiny",
+      "ms_per_100_images": 448.26,
+      "test_metrics": {
+        "n": 242,
+        "accuracy": 0.8719,
+        "precision": 0.85,
+        "recall": 0.5763,
+        "f1": 0.6869,
+        "roc_auc": 0.8851,
+        "pr_auc": 0.7684,
+        "fpr": 0.0328,
+        "hard_neg_fpr": 0.0617,
+        "brier": 0.11027,
+        "confusion_matrix": {
+          "tn": 177,
+          "fp": 6,
+          "fn": 25,
+          "tp": 34
+        }
+      }
+    }
+  }
+}
