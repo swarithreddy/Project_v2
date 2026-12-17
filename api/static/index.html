@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PhishGuard Hybrid AI</title>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #131a2e; --border: #23304f; --text: #e6ecf8; --muted: #8ea0c2;
+    --accent: #3b82f6; --danger: #ef4444; --warn: #f59e0b; --safe: #10b981;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 28px 18px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .badge { font-size: 0.78rem; padding: 5px 10px; border-radius: 999px; background: #18233d; border: 1px solid var(--border); color: var(--muted); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tab { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 6px; }
+  input[type="text"], textarea { width: 100%; background: #0c1222; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; }
+  textarea { min-height: 82px; resize: vertical; }
+  .btn { margin-top: 14px; background: var(--accent); color: #fff; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem; }
+  .btn:disabled { opacity: 0.55; cursor: wait; }
+  .sample-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .sbtn { background: #18233d; color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+  .sbtn:hover { border-color: var(--accent); background: #1d2b4d; }
+  .sbtn.danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  .sbtn.safe { border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+  .gt-banner { font-size: 0.84rem; padding: 8px 12px; border-radius: 8px; background: #0c1222; border: 1px solid var(--border); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .hidden { display: none; }
+  .verdict-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .verdict-pill { font-size: 1.15rem; font-weight: 800; padding: 6px 14px; border-radius: 8px; }
+  .PHISHING { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid var(--danger); }
+  .LEGITIMATE { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid var(--safe); }
+  .bars { margin-top: 16px; display: grid; gap: 10px; }
+  .bar-item { display: grid; grid-template-columns: 120px 1fr 70px; align-items: center; gap: 10px; font-size: 0.86rem; }
+  .track { height: 10px; background: #0c1222; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .fill { height: 100%; background: var(--accent); transition: width 0.35s ease; }
+  .preview { margin-top: 12px; width: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); background: #000; }
+  .meta { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+  .err { color: #fca5a5; background: rgba(239,68,68,0.12); border: 1px solid var(--danger); padding: 10px 12px; border-radius: 8px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>PhishGuard Hybrid AI</h1>
+    <span id="healthBadge" class="badge">Checking GPU...</span>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('live')">Live URL Scan (4-Brain)</button>
+    <button class="tab" onclick="switchTab('manual')">Manual Multi-Modal Scan</button>
+  </div>
+
+  <div id="panel-live" class="card">
+    <label for="liveUrl">Target URL (auto-captures HTML + 1920x1080 screenshot via headless Chromium)</label>
+    <input id="liveUrl" type="text" placeholder="https://example.com" />
+    <label for="liveText">Optional Accompanying Email / SMS Text</label>
+    <textarea id="liveText" placeholder="Paste suspicious email or SMS message (optional)..."></textarea>
+    <button id="btnLive" class="btn" onclick="runLiveScan()">Scan Live URL</button>
+  </div>
+
+  <div id="panel-manual" class="card hidden">
+    <div class="sample-bar">
+      <button class="sbtn danger" onclick="loadSample('web','phishing')">+ Random Phishing (URL+HTML)</button>
+      <button class="sbtn safe" onclick="loadSample('web','legitimate')">+ Random Legit (URL+HTML)</button>
+      <button class="sbtn" onclick="loadSample('vision','any')">+ Random Vision (URL+Image)</button>
+      <button class="sbtn" onclick="loadSample('text','any')">+ Random Email/SMS</button>
+      <button class="sbtn" onclick="loadSample('all','any')">+ Random 4-Brain Mix</button>
+      <button class="sbtn" onclick="clearManual()">Clear</button>
+    </div>
+
+    <div id="gtBanner" class="gt-banner hidden">
+      <span id="gtSource"></span>
+      <strong id="gtLabel"></strong>
+    </div>
+
+    <label for="mText">Email / SMS Text (Brain 1: DistilBERT)</label>
+    <textarea id="mText" placeholder="Paste email or SMS body..."></textarea>
+    <label for="mUrl">URL (Brain 2: URLBERT-tiny)</label>
+    <input id="mUrl" type="text" placeholder="http://secure-login-verify-bank.info/auth" />
+    <label for="mHtml">Raw HTML (Brain 4: CodeBERT + LightGBM-DOM)</label>
+    <textarea id="mHtml" placeholder="<html>...</html>"></textarea>
+    <label for="mFile">Screenshot Image (Brain 3: ConvNeXt-Tiny)</label>
+    <input id="mFile" type="file" accept="image/*" onchange="onFilePicked()" />
+    <img id="loadedShotPreview" class="preview hidden" alt="Loaded dataset screenshot" />
+    <button id="btnManual" class="btn" onclick="runManualScan()">Run Multi-Modal Scan</button>
+  </div>
+
+  <div id="errorBox" class="err hidden"></div>
+
+  <div id="resultCard" class="card hidden">
+    <div class="verdict-row">
+      <div id="verdictPill" class="verdict-pill"></div>
+      <div id="probText" style="font-size:1.1rem;font-weight:700;"></div>
+    </div>
+    <div id="metaLine" class="meta"></div>
+    <div id="bars" class="bars"></div>
+    <img id="shotPreview" class="preview hidden" alt="Captured page screenshot" />
+  </div>
+</div>
+
+<script>
+let loadedSampleB64 = null;
+
+async function checkHealth() {
+  try {
+    const r = await fetch('/health');
+    const d = await r.json();
+    document.getElementById('healthBadge').textContent = `API Online | ${d.device.toUpperCase()}`;
+  } catch {
+    document.getElementById('healthBadge').textContent = 'API Offline';
+  }
+}
+checkHealth();
+
+function switchTab(mode) {
+  document.querySelectorAll('.tab').forEach((el, i) => el.classList.toggle('active', (i === 0) === (mode === 'live')));
+  document.getElementById('panel-live').classList.toggle('hidden', mode !== 'live');
+  document.getElementById('panel-manual').classList.toggle('hidden', mode !== 'manual');
+}
+
+function showError(msg) {
+  const box = document.getElementById('errorBox');
+  box.textContent = msg;
+  box.classList.remove('hidden');
+}
+
+function onFilePicked() {
+  loadedSampleB64 = null;
+  document.getElementById('loadedShotPreview').classList.add('hidden');
+}
+
+function clearManual() {
+  document.getElementById('mText').value = '';
+  document.getElementById('mUrl').value = '';
+  document.getElementById('mHtml').value = '';
+  document.getElementById('mFile').value = '';
+  loadedSampleB64 = null;
+  document.getElementById('loadedShotPreview').classList.add('hidden');
+  document.getElementById('gtBanner').classList.add('hidden');
+}
+
+async function loadSample(modality, label) {
+  document.getElementById('errorBox').classList.add('hidden');
+  try {
+    const r = await fetch(`/random-sample?modality=${modality}&label=${label}`);
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Could not load sample');
+
+    document.getElementById('mText').value = d.text || '';
+    document.getElementById('mUrl').value = d.url || '';
+    document.getElementById('mHtml').value = d.html || '';
+    document.getElementById('mFile').value = '';
+    loadedSampleB64 = d.screenshot_b64 || null;
+
+    const prev = document.getElementById('loadedShotPreview');
+    if (d.preview_b64) {
+      prev.src = `data:image/jpeg;base64,${d.preview_b64}`;
+      prev.classList.remove('hidden');
+    } else {
+      prev.classList.add('hidden');
+    }
+
+    document.getElementById('gtSource').textContent = `Loaded: ${d.source}`;
+    const gtEl = document.getElementById('gtLabel');
+    gtEl.textContent = `Ground Truth: ${d.ground_truth}`;
+    gtEl.style.color = d.ground_truth === 'PHISHING' ? '#fca5a5' : '#6ee7b7';
+    document.getElementById('gtBanner').classList.remove('hidden');
+  } catch (e) { showError(e.message); }
+}
+
+function renderResult(d) {
+  document.getElementById('errorBox').classList.add('hidden');
+  document.getElementById('resultCard').classList.remove('hidden');
+  const pill = document.getElementById('verdictPill');
+  pill.textContent = `${d.verdict} (${d.risk_tier} RISK)`;
+  pill.className = `verdict-pill ${d.verdict}`;
+  document.getElementById('probText').textContent = `Fused Score: ${(d.phishing_probability * 100).toFixed(2)}%`;
+
+  let meta = `Mode: ${d.fusion_mode} | Threshold: ${d.threshold_used} | Latency: ${d.latency_ms} ms | Device: ${d.device}`;
+  if (d.captured_meta) meta += ` | Final URL: ${d.captured_meta.final_url}`;
+  document.getElementById('metaLine').textContent = meta;
+
+  const bars = document.getElementById('bars');
+  bars.innerHTML = '';
+  for (const [brain, sc] of Object.entries(d.per_brain_scores)) {
+    const pct = Math.round(sc.calibrated * 100);
+    const color = pct >= 60 ? 'var(--danger)' : (pct >= 35 ? 'var(--warn)' : 'var(--safe)');
+    bars.innerHTML += `
+      <div class="bar-item">
+        <span>${brain}</span>
+        <div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
+        <span style="text-align:right">${pct}%</span>
+      </div>`;
+  }
+
+  const img = document.getElementById('shotPreview');
+  if (d.captured_meta && d.captured_meta.preview_b64) {
+    img.src = `data:image/jpeg;base64,${d.captured_meta.preview_b64}`;
+    img.classList.remove('hidden');
+  } else {
+    img.classList.add('hidden');
+  }
+}
+
+async function runLiveScan() {
+  const btn = document.getElementById('btnLive');
+  btn.disabled = true; btn.textContent = 'Capturing & Scanning...';
+  try {
+    const r = await fetch('/scan-url', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        url: document.getElementById('liveUrl').value,
+        text: document.getElementById('liveText').value || null
+      })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Scan failed');
+    renderResult(d);
+  } catch (e) { showError(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Scan Live URL'; }
+}
+
+async function runManualScan() {
+  const btn = document.getElementById('btnManual');
+  btn.disabled = true; btn.textContent = 'Scanning...';
+  try {
+    let b64 = loadedSampleB64;
+    const f = document.getElementById('mFile').files[0];
+    if (f) {
+      b64 = await new Promise((res, rej) => {
+        const rd = new FileReader();
+        rd.onload = () => res(rd.result.split(',')[1]);
+        rd.onerror = rej;
+        rd.readAsDataURL(f);
+      });
+    }
+    const r = await fetch('/scan', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        text: document.getElementById('mText').value || null,
+        url: document.getElementById('mUrl').value || null,
+        html: document.getElementById('mHtml').value || null,
+        screenshot_b64: b64
+      })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Scan failed');
+    renderResult(d);
+  } catch (e) { showError(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Run Multi-Modal Scan'; }
+}
+</script>
+</body>
+</html>
