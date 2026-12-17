@@ -9,3 +9,7 @@ models/**/*.bin
 models/**/*.safetensors
 *.db
 .env
+models/html/
+models/text/
+models/url/
+models/vision/
