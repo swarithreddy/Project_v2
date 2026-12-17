@@ -18,3 +18,7 @@ lxml
 pillow
 imagehash
 timm
+fastapi
+uvicorn
+python-multipart
+playwright
