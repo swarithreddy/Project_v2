@@ -1,7 +1,8 @@
 {
   "checkpoints": {
     "text": "models/text/distilbert_general_finetuned",
-    "url": "models/url/urlbert_tiny_finetuned",
+    "url": "models\\url\\url_balanced_pipeline.pkl",
+    "url_backend": "sklearn_pipeline",
     "html_neural": "models/html/codebert_finetuned",
     "html_dom": "models/html/lightgbm_html_baseline.pkl",
     "vision": "models/vision/convnext_tiny/best.pt"
@@ -12,8 +13,8 @@
       "b": 0.101764
     },
     "url": {
-      "a": 0.352938,
-      "b": -3.558051
+      "a": 1.149708,
+      "b": -1.204103
     },
     "html_neural": {
       "a": 0.526894,
@@ -35,12 +36,12 @@
       "html_dom"
     ],
     "weights": [
-      2.1117,
-      0.7077,
-      0.5258
+      0.7452,
+      0.6813,
+      0.5039
     ],
-    "intercept": 0.7281,
-    "val_optimal_threshold": 0.31
+    "intercept": 0.4072,
+    "val_optimal_threshold": 0.48
   },
   "track_b_vision_meta": {
     "features": [
@@ -48,11 +49,11 @@
       "vision"
     ],
     "weights": [
-      0.5979,
-      0.9269
+      0.5936,
+      0.8445
     ],
-    "intercept": 0.2558,
-    "val_optimal_threshold": 0.23
+    "intercept": 0.9968,
+    "val_optimal_threshold": 0.57
   },
-  "vision_standalone_val_threshold": 0.2
+  "vision_standalone_val_threshold": 0.55
 }

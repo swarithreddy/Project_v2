@@ -1,0 +1,110 @@
+{
+  "elapsed_seconds": 59.7,
+  "repaired_url_phish360": {
+    "threshold": 0.5,
+    "accuracy": 0.835,
+    "precision": 0.7802,
+    "recall": 0.8103,
+    "f1": 0.795,
+    "roc_auc": 0.9158,
+    "pr_auc": 0.89,
+    "fpr": 0.1488,
+    "brier": 0.11368,
+    "ece": 0.0339
+  },
+  "track_a_050": {
+    "threshold": 0.5,
+    "accuracy": 0.9778,
+    "precision": 0.9742,
+    "recall": 0.9695,
+    "f1": 0.9718,
+    "roc_auc": 0.9978,
+    "pr_auc": 0.9969,
+    "fpr": 0.0168,
+    "brier": 0.01644,
+    "ece": 0.00693
+  },
+  "track_a_low_fpr": {
+    "threshold": 0.48,
+    "accuracy": 0.9778,
+    "precision": 0.9742,
+    "recall": 0.9695,
+    "f1": 0.9718,
+    "roc_auc": 0.9978,
+    "pr_auc": 0.9969,
+    "fpr": 0.0168,
+    "brier": 0.01644,
+    "ece": 0.00693
+  },
+  "track_b_low_fpr": {
+    "threshold": 0.57,
+    "accuracy": 0.9104,
+    "precision": 0.8235,
+    "recall": 0.6829,
+    "f1": 0.7467,
+    "roc_auc": 0.9631,
+    "pr_auc": 0.7926,
+    "fpr": 0.0351,
+    "brier": 0.06443,
+    "ece": 0.06514
+  },
+  "config": {
+    "checkpoints": {
+      "text": "models/text/distilbert_general_finetuned",
+      "url": "models\\url\\url_balanced_pipeline.pkl",
+      "url_backend": "sklearn_pipeline",
+      "html_neural": "models/html/codebert_finetuned",
+      "html_dom": "models/html/lightgbm_html_baseline.pkl",
+      "vision": "models/vision/convnext_tiny/best.pt"
+    },
+    "platt_calibrators": {
+      "text": {
+        "a": 1.380989,
+        "b": 0.101764
+      },
+      "url": {
+        "a": 1.149708,
+        "b": -1.204103
+      },
+      "html_neural": {
+        "a": 0.526894,
+        "b": -0.361232
+      },
+      "html_dom": {
+        "a": 0.587233,
+        "b": -0.037286
+      },
+      "vision": {
+        "a": 0.566559,
+        "b": 0.15386
+      }
+    },
+    "track_a_web_meta": {
+      "features": [
+        "url",
+        "html_neural",
+        "html_dom"
+      ],
+      "weights": [
+        0.7452,
+        0.6813,
+        0.5039
+      ],
+      "intercept": 0.4072,
+      "val_optimal_threshold": 0.48
+    },
+    "track_b_vision_meta": {
+      "features": [
+        "url",
+        "vision"
+      ],
+      "weights": [
+        0.5936,
+        0.8445
+      ],
+      "intercept": 0.9968,
+      "val_optimal_threshold": 0.57
+    },
+    "vision_standalone_val_threshold": 0.55
+  }
+}

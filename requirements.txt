@@ -22,3 +22,6 @@ fastapi
 uvicorn
 python-multipart
 playwright
+python-whois
+pytest
+httpx
